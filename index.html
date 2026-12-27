@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Caixa MEI + Fiado — Seu fiado e seu caixa, sem caderno | CARMESIN</title>
+<meta name="description" content="Organize venda, despesa e fiado no celular e cobre o cliente atrasado no WhatsApp com um toque. Assinatura de R$ 35/mês, cancele quando quiser.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d0508;--line:rgba(255,255,255,.18);--red:#ff3355;--red2:#c40e2e;--txt:#fff;--mut:#f6e3e8;--dim:#dcb3bc;--green:#3ee07f;
+--glass:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.05) 45%,rgba(255,51,85,.08));
+--glass-shadow:0 18px 40px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.06)}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--txt);line-height:1.55;min-height:100vh;
+background:
+radial-gradient(620px 420px at 12% -5%,rgba(255,51,85,.55),transparent 62%),
+radial-gradient(560px 460px at 95% 18%,rgba(196,14,46,.48),transparent 64%),
+radial-gradient(700px 520px at 50% 78%,rgba(255,90,40,.20),transparent 65%),
+radial-gradient(520px 420px at 8% 96%,rgba(120,20,90,.34),transparent 62%),
+linear-gradient(180deg,#1a060d 0%,#0d0508 38%,#16040a 100%);
+background-attachment:fixed}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px;position:relative}
+header{padding:20px 0 8px;text-align:center}
+.logo{font-size:26px;font-weight:900;letter-spacing:4px;text-shadow:0 2px 18px rgba(255,51,85,.35)}
+.logo span{color:var(--red)}
+.tag{color:var(--dim);font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+.hero{text-align:center;padding:26px 0 10px}
+.badge{display:inline-block;background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border:1px solid var(--line);box-shadow:var(--glass-shadow);color:var(--mut);border-radius:999px;padding:7px 15px;font-size:13px;font-weight:600}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.12;margin:16px 0 12px;font-weight:900;text-shadow:0 3px 24px rgba(0,0,0,.45)}
+h1 .hl{color:var(--red)}
+.sub{font-size:18px;color:var(--mut);max-width:560px;margin:0 auto;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.pricebox{position:relative;overflow:hidden;margin:24px auto 6px;background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,120,140,.07) 42%,rgba(20,4,10,.48));-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.28);border-radius:26px;padding:24px 22px;max-width:460px;box-shadow:0 24px 55px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.08)}
+.pricebox::before{content:"";position:absolute;inset:0 0 auto 0;height:52%;background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,0));pointer-events:none;border-radius:26px 26px 0 0}
+.pricebox>*{position:relative}
+.price{font-size:52px;font-weight:900;line-height:1;text-shadow:0 2px 16px rgba(0,0,0,.4)}
+.price small{font-size:18px;color:var(--mut);font-weight:700}
+.once{color:var(--green);font-weight:800;font-size:17px;margin-top:6px}
+.anchor{color:var(--dim);font-size:14px;margin-top:4px}
+.btn{display:block;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 48%),linear-gradient(180deg,var(--red),var(--red2));color:#fff;text-decoration:none;font-weight:900;font-size:19px;padding:17px 20px;border-radius:16px;text-align:center;margin:16px auto 0;max-width:460px;border:1px solid rgba(255,255,255,.35);box-shadow:0 12px 30px rgba(255,51,85,.42),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn:active{transform:scale(.99)}
+.btn.apk{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 48%),linear-gradient(180deg,#22c55e,#15803d);box-shadow:0 12px 30px rgba(34,197,94,.42),inset 0 1px 0 rgba(255,255,255,.55)}
+.secure{color:var(--dim);font-size:13px;text-align:center;margin-top:10px}
+.video{margin:30px auto;max-width:360px}
+.video video{width:100%;border-radius:24px;border:1px solid rgba(255,255,255,.28);display:block;background:#000;box-shadow:0 24px 55px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+.vcap{text-align:center;color:var(--dim);font-size:13px;margin-top:8px}
+section{padding:26px 0}
+h2{font-size:clamp(23px,5.5vw,30px);font-weight:900;text-align:center;margin-bottom:18px;line-height:1.2;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+h2 .hl{color:var(--red)}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr 1fr}.grid2{grid-template-columns:1fr 1fr}}
+.card{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--glass-shadow)}
+.card .ico{font-size:28px;margin-bottom:8px}
+.card h3{font-size:17px;margin-bottom:6px}
+.card p{color:var(--mut);font-size:15px}
+ul.feat{list-style:none;max-width:560px;margin:0 auto}
+ul.feat li{background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border:1px solid var(--line);box-shadow:var(--glass-shadow);border-radius:16px;padding:13px 16px;margin-bottom:10px;font-size:16px;color:var(--mut)}
+ul.feat li b{color:#fff}
+ul.feat li::before{content:"✓ ";color:var(--green);font-weight:900}
+.steps{counter-reset:s;max-width:560px;margin:0 auto;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--line);box-shadow:var(--glass-shadow);border-radius:20px;padding:20px 18px 4px}
+.step{display:flex;gap:14px;margin-bottom:16px;align-items:flex-start}
+.step .n{counter-increment:s;flex:0 0 38px;height:38px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 50%),linear-gradient(180deg,var(--red),var(--red2));border:1px solid rgba(255,255,255,.4);box-shadow:0 8px 20px rgba(255,51,85,.4),inset 0 1px 0 rgba(255,255,255,.6);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:17px}
+.step .n::before{content:counter(s)}
+.step p{color:var(--mut);font-size:16px;padding-top:6px}
+.step p b{color:#fff}
+details{background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border:1px solid var(--line);box-shadow:var(--glass-shadow);border-radius:16px;padding:15px 17px;margin-bottom:10px;max-width:620px;margin-left:auto;margin-right:auto}
+summary{font-weight:800;font-size:16px;cursor:pointer}
+details p{color:var(--mut);font-size:15px;margin-top:8px}
+.final{text-align:center;padding:34px 0 44px}
+.final .big{font-size:clamp(25px,6vw,34px);font-weight:900;line-height:1.2;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.final .big .hl{color:var(--red)}
+footer{border-top:1px solid rgba(255,255,255,.14);padding:22px 0 90px;text-align:center;color:var(--dim);font-size:13px}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(70,18,30,.62),rgba(20,4,10,.90));-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border-top:1px solid rgba(255,255,255,.28);box-shadow:0 -12px 35px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.45);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:center;z-index:10}
+.sticky .p{font-weight:900;font-size:19px;white-space:nowrap;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.sticky .p small{display:block;font-size:11px;color:var(--green);font-weight:800}
+.sticky a{flex:1;max-width:340px;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 48%),linear-gradient(180deg,var(--red),var(--red2));border:1px solid rgba(255,255,255,.35);box-shadow:0 10px 26px rgba(255,51,85,.4),inset 0 1px 0 rgba(255,255,255,.55);color:#fff;text-decoration:none;font-weight:900;font-size:17px;padding:14px;border-radius:14px;text-align:center}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+.card,ul.feat li,details,.steps,.badge{background:rgba(35,10,18,.88)}
+.pricebox{background:rgba(35,10,18,.92)}
+.sticky{background:rgba(20,5,10,.96)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">CARME<span>SIN</span></div>
+  <div class="tag">Produtos que resolvem dores</div>
+</header>
+
+<div class="hero">
+  <span class="badge">📒 Para MEI, autônomo e pequeno comércio</span>
+  <h1>Seu fiado e seu caixa, <span class="hl">sem caderno</span> e sem planilha.</h1>
+  <p class="sub">O <b>Caixa MEI + Fiado</b> organiza venda, despesa e fiado no celular — e cobra o cliente atrasado no WhatsApp com um toque.</p>
+
+  <div class="pricebox">
+    <div class="price">R$ 35 <small>/mês</small></div>
+    <div class="once">Assinatura mensal. Cancele quando quiser, dentro do app.</div>
+    <div class="anchor">Menos que um fiado esquecido por mês.</div>
+    <a class="btn" href="https://wa.me/5569999708678?text=Quero%20assinar%20o%20Caixa%20MEI%20%2B%20Fiado%20por%20R%24%2035%2Fm%C3%AAs">Assinar por R$ 35/mês →</a>
+    <div class="secure">Assinatura pelo WhatsApp da CARMESIN · código liberado após verificar o pagamento</div>
+    <a class="btn apk" href="https://github.com/bwjdjdj835-jpg/caixa-mei-fiado/releases/latest/download/caixa-mei-fiado-v1.4.apk">⬇ Baixar APK Android</a>
+    <div class="secure">Baixa direto, sem loja. Uso liberado com código de 30 dias após pagamento confirmado.</div>
+  </div>
+</div>
+
+<div class="video">
+  <video controls playsinline preload="metadata" poster="poster.png" src="video.mp4"></video>
+  <div class="vcap">▶ Veja em 26 segundos como funciona</div>
+</div>
+
+<section>
+  <h2>Você reconhece <span class="hl">alguma dessas?</span></h2>
+  <div class="grid">
+    <div class="card"><div class="ico">📓</div><h3>Fiado no caderno</h3><p>Anotou, mas depois ninguém acha. Quem deve, quanto deve, desde quando? Some no meio das páginas.</p></div>
+    <div class="card"><div class="ico">🤷</div><h3>Fim do dia no escuro</h3><p>Vendeu o dia todo e não sabe quanto entrou de verdade. Lucro ou só movimento?</p></div>
+    <div class="card"><div class="ico">😬</div><h3>Vergonha de cobrar</h3><p>O cliente atrasou e você fica sem jeito de mandar mensagem. Enquanto isso, o dinheiro não entra.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>O que o Caixa MEI + Fiado <span class="hl">faz por você</span></h2>
+  <ul class="feat">
+    <li><b>Registra venda e despesa em segundos</b>, direto do celular</li>
+    <li><b>Fechamento do dia e do mês</b> automático, sem conta de cabeça</li>
+    <li><b>Fiado organizado</b> com nome, valor, vencimento e quem está atrasado</li>
+    <li><b>Botão Cobrar no WhatsApp</b> já com a mensagem pronta e educada</li>
+    <li><b>Funciona no seu celular</b>, com os dados guardados no aparelho</li>
+    <li><b>Exportação dos lançamentos</b> pra guardar ou trocar de celular</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Como funciona</h2>
+  <div class="steps">
+    <div class="step"><div class="n"></div><p><b>Você assina por R$ 35/mês</b> pelo WhatsApp da CARMESIN, sem multa pra cancelar.</p></div>
+    <div class="step"><div class="n"></div><p><b>A gente verifica teu pagamento</b> e te manda o código de entrada de 9 dígitos no teu WhatsApp ou e-mail. O código vale 30 dias; na renovação tu recebe um novo.</p></div>
+    <div class="step"><div class="n"></div><p><b>Começa a registrar</b> venda, despesa e fiado. No fim do dia, o fechamento já está pronto.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Já pagou? <span class="hl">Verifica aqui</span></h2>
+  <p class="sub" style="margin-bottom:18px">Preenche teus dados e toca no botão: abre teu WhatsApp com a mensagem pronta pra CARMESIN confirmar teu pagamento e te mandar o código.</p>
+  <form id="formVerify" class="steps" style="padding-bottom:20px">
+    <label style="display:block;margin-bottom:12px">Seu nome
+      <input id="vfNome" type="text" placeholder="Ex.: Maria Silva" maxlength="80" required
+        style="width:100%;margin-top:5px;padding:13px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:#fff;font-size:16px">
+    </label>
+    <label style="display:block;margin-bottom:12px">Seu e-mail
+      <input id="vfEmail" type="email" placeholder="seu@email.com" maxlength="80" required
+        style="width:100%;margin-top:5px;padding:13px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:#fff;font-size:16px">
+    </label>
+    <label style="display:block;margin-bottom:6px">Seu WhatsApp (DDD + número)
+      <input id="vfWhats" type="tel" inputmode="tel" placeholder="69 99999-9999" maxlength="20" required
+        style="width:100%;margin-top:5px;padding:13px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:#fff;font-size:16px">
+    </label>
+    <button class="btn apk" type="submit" style="width:100%;border:0;cursor:pointer">✅ Já paguei — verificar meu pagamento</button>
+    <div class="secure">A CARMESIN confere o pagamento e te envia o código de entrada.</div>
+  </form>
+</section>
+
+<section>
+  <h2>Perguntas frequentes</h2>
+  <details><summary>Precisa instalar?</summary><p>Tem APK Android pra baixar direto <a href="https://github.com/bwjdjdj835-jpg/caixa-mei-fiado/releases/latest/download/caixa-mei-fiado-v1.4.apk" style="color:var(--green);font-weight:800">neste link</a>. O uso é liberado com código após pagamento confirmado.</p></details>
+  <details><summary>Precisa de internet pra tudo?</summary><p>Não pra usar no dia a dia. Seus dados ficam guardados no seu aparelho.</p></details>
+  <details><summary>Como recebo depois de pagar?</summary><p>Depois que a CARMESIN verificar teu pagamento, você recebe seu código de entrada de 9 dígitos no WhatsApp ou e-mail. Ele vale 30 dias; pagando a renovação, recebe um código novo.</p></details>
+  <details><summary>E se eu trocar de celular?</summary><p>Você exporta seus dados e importa no celular novo. Nada se perde.</p></details>
+  <details><summary>Tem mensalidade?</summary><p>Sim: assinatura de R$ 35/mês. Não é pagamento único.</p></details>
+  <details><summary>Como cancelo a assinatura?</summary><p>Dentro do próprio app, na área “Minha assinatura”, botão <b>Cancelar assinatura</b> (WhatsApp ou e-mail). Sem multa: teu acesso segue até o fim do mês já pago e não renova depois.</p></details>
+</section>
+
+<div class="final">
+  <div class="big">Um fiado esquecido <span class="hl">já paga o mês.</span></div>
+  <p class="sub" style="margin-top:12px">Organiza teu caixa hoje por R$ 35/mês. Cancele quando quiser.</p>
+  <a class="btn" href="https://wa.me/5569999708678?text=Quero%20assinar%20o%20Caixa%20MEI%20%2B%20Fiado%20por%20R%24%2035%2Fm%C3%AAs">Assinar e organizar meu caixa →</a>
+  <div class="secure">Assinatura pelo WhatsApp da CARMESIN · código após verificar o pagamento</div>
+</div>
+
+<footer>CARMESIN © 2026 · Feito no Brasil, para autônomo, MEI e pequeno comércio.</footer>
+</div>
+
+<div class="sticky">
+  <div class="p">R$ 35<small>/MÊS · CANCELE QUANDO QUISER</small></div>
+  <a href="https://wa.me/5569999708678?text=Quero%20assinar%20o%20Caixa%20MEI%20%2B%20Fiado%20por%20R%24%2035%2Fm%C3%AAs">Assinar agora →</a>
+</div>
+<script>
+document.getElementById("formVerify").addEventListener("submit", function(e){
+  e.preventDefault();
+  var nome=document.getElementById("vfNome").value.trim();
+  var email=document.getElementById("vfEmail").value.trim();
+  var whats=document.getElementById("vfWhats").value.trim();
+  if(!nome||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||whats.replace(/\D/g,"").length<10){
+    alert("Confere nome, e-mail e WhatsApp (DDD + número)."); return;
+  }
+  var msg="Já paguei a assinatura do Caixa MEI + Fiado (R$ 35/mês). Verifica meu pagamento e me manda o código de entrada, por favor.\n"
+    +"Nome: "+nome+"\nE-mail: "+email+"\nWhatsApp: "+whats;
+  window.open("https://wa.me/5569999708678?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");
+});
+</script>
+</body>
+</html>
